@@ -35,12 +35,14 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet -- adguard-bili-pcdn.txt bili-pcdn.list bili-pcdn.yaml bili-pcdn-loon.list bili-pcdn.json bili-pcdn.mrs; then
+          FILES="adguard-bili-pcdn.txt bili-pcdn.list bili-pcdn.yaml bili-pcdn-loon.list bili-pcdn.json bili-pcdn.mrs bili-pcdn-ips.txt bili-pcdn-ip.list bili-pcdn-ip-loon.list bili-pcdn-ip.mrs"
+          if git diff --quiet -- $FILES; then
             echo "No upstream or extra-rules changes in Bilibili PCDN list."
             exit 0
           fi
           COUNT=$(python3 -c "import json; print(json.load(open('bili-pcdn.json'))['count'])")
+          IP_COUNT=$(python3 -c "import json; print(json.load(open('bili-pcdn.json'))['ip_count'])")
           UPDATED=$(python3 -c "import json; print(json.load(open('bili-pcdn.json'))['updatedOn'])")
-          git add adguard-bili-pcdn.txt bili-pcdn.list bili-pcdn.yaml bili-pcdn-loon.list bili-pcdn.json bili-pcdn.mrs
-          git commit -m "chore: sync Bilibili PCDN rules (${COUNT} domains, ${UPDATED})"
+          git add $FILES
+          git commit -m "chore: sync Bilibili PCDN rules (${COUNT} domains, ${IP_COUNT} IPs, ${UPDATED})"
           git push
