@@ -1,0 +1,46 @@
+name: Sync Bilibili PCDN Rules
+
+on:
+  schedule:
+    # Every Monday & Thursday at 04:15 UTC (12:15 UTC+8)
+    - cron: "15 4 * * 1,4"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Mihomo for MRS compilation
+        run: |
+          set -euo pipefail
+          TAG=$(curl -fsSL https://api.github.com/repos/MetaCubeX/mihomo/releases/latest | python3 -c "import sys,json; print(json.load(sys.stdin)['tag_name'])")
+          URL="https://github.com/MetaCubeX/mihomo/releases/download/${TAG}/mihomo-linux-amd64-${TAG}.gz"
+          echo "Downloading ${URL}"
+          curl -fsSL "$URL" -o /tmp/mihomo.gz
+          gunzip -f /tmp/mihomo.gz
+          chmod +x /tmp/mihomo
+          /tmp/mihomo -v
+
+      - name: Sync upstream SukkaW Bilibili PCDN rules and build all formats
+        run: |
+          python3 scripts/sync_pcdn.py --mihomo /tmp/mihomo
+
+      - name: Commit and push if updated
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- adguard-bili-pcdn.txt bili-pcdn.list bili-pcdn.yaml bili-pcdn-loon.list bili-pcdn.json bili-pcdn.mrs; then
+            echo "No upstream or extra-rules changes in Bilibili PCDN list."
+            exit 0
+          fi
+          COUNT=$(python3 -c "import json; print(json.load(open('bili-pcdn.json'))['count'])")
+          UPDATED=$(python3 -c "import json; print(json.load(open('bili-pcdn.json'))['updatedOn'])")
+          git add adguard-bili-pcdn.txt bili-pcdn.list bili-pcdn.yaml bili-pcdn-loon.list bili-pcdn.json bili-pcdn.mrs
+          git commit -m "chore: sync Bilibili PCDN rules (${COUNT} domains, ${UPDATED})"
+          git push

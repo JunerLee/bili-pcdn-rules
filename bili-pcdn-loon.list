@@ -1,0 +1,26 @@
+# Upstream: https://raw.githubusercontent.com/SukkaW/Make-Bilibili-Great-Than-Ever-Before/master/src/core/player/cdn-classify.ts
+# Updated: 2026-12-06
+# Count: 23 (16 suffix, 7 exact)
+DOMAIN-SUFFIX,ahdohpiechei.com
+DOMAIN-SUFFIX,bvmlt.top
+DOMAIN-SUFFIX,kuiniuca.com
+DOMAIN-SUFFIX,mcdn.bilivideo.cn
+DOMAIN-SUFFIX,mcdn.bilivideo.com
+DOMAIN-SUFFIX,mcdn.bilivideo.net
+DOMAIN-SUFFIX,mountaintoys.cn
+DOMAIN-SUFFIX,nexusedgeio.com
+DOMAIN-SUFFIX,onethingpcs.com
+DOMAIN-SUFFIX,p2p.bilivideo.com
+DOMAIN-SUFFIX,skynet.bilivideo.com
+DOMAIN-SUFFIX,solseed.cn
+DOMAIN-SUFFIX,szbdyd.com
+DOMAIN-SUFFIX,uhabo.com
+DOMAIN-SUFFIX,xycdn.com
+DOMAIN-SUFFIX,yirujs.com
+DOMAIN,httpdns.bilivideo.com
+DOMAIN,stun.chat.bilibili.com
+DOMAIN,stun6.chat.bilibili.com
+DOMAIN,upos-sz-302kodo.bilivideo.com
+DOMAIN,upos-sz-302ppio.bilivideo.com
+DOMAIN,upos-sz-mirror14b.bilivideo.com
+DOMAIN,upos-sz-originalic-ppio.bilivideo.com

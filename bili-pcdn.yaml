@@ -1,0 +1,27 @@
+# Upstream: https://raw.githubusercontent.com/SukkaW/Make-Bilibili-Great-Than-Ever-Before/master/src/core/player/cdn-classify.ts
+# Updated: 2026-12-06
+# Count: 23 (16 suffix, 7 exact)
+payload:
+  - '+.ahdohpiechei.com'
+  - '+.bvmlt.top'
+  - '+.kuiniuca.com'
+  - '+.mcdn.bilivideo.cn'
+  - '+.mcdn.bilivideo.com'
+  - '+.mcdn.bilivideo.net'
+  - '+.mountaintoys.cn'
+  - '+.nexusedgeio.com'
+  - '+.onethingpcs.com'
+  - '+.p2p.bilivideo.com'
+  - '+.skynet.bilivideo.com'
+  - '+.solseed.cn'
+  - '+.szbdyd.com'
+  - '+.uhabo.com'
+  - '+.xycdn.com'
+  - '+.yirujs.com'
+  - 'httpdns.bilivideo.com'
+  - 'stun.chat.bilibili.com'
+  - 'stun6.chat.bilibili.com'
+  - 'upos-sz-302kodo.bilivideo.com'
+  - 'upos-sz-302ppio.bilivideo.com'
+  - 'upos-sz-mirror14b.bilivideo.com'
+  - 'upos-sz-originalic-ppio.bilivideo.com'
