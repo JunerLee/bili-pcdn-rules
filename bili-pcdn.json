@@ -1,7 +1,7 @@
 {
   "upstream": "https://raw.githubusercontent.com/SukkaW/Make-Bilibili-Great-Than-Ever-Before/master/src/core/player/cdn-classify.ts",
   "updatedOn": "2026-12-06",
-  "count": 23,
+  "count": 22,
   "upstream_suffix": [
     "ahdohpiechei.com",
     "bvmlt.top",
@@ -10,8 +10,7 @@
     "mcdn.bilivideo.net",
     "mountaintoys.cn",
     "nexusedgeio.com",
-    "szbdyd.com",
-    "yirujs.com"
+    "szbdyd.com"
   ],
   "upstream_exact": [
     "upos-sz-302kodo.bilivideo.com",
@@ -37,8 +36,7 @@
     "solseed.cn",
     "szbdyd.com",
     "uhabo.com",
-    "xycdn.com",
-    "yirujs.com"
+    "xycdn.com"
   ],
   "exact_domains": [
     "httpdns.bilivideo.com",

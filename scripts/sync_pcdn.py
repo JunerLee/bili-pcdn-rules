@@ -33,9 +33,21 @@ UPSTREAM_REPO = "https://github.com/SukkaW/Make-Bilibili-Great-Than-Ever-Before"
 MIN_UPSTREAM_ITEMS = 6
 MAX_TOTAL_DOMAINS = 250
 
+# Upstream domains intentionally excluded from DNS/proxy blocking:
+# - yirujs.com: live-captured as the mandatory HTTP 302 landing target of Bilibili's
+#   official Huawei Cloud mirrors (upos-sz-mirrorhw / upos-sz-mirrorhwo1 -> zz12/zz13.yirujs.com
+#   on China Mobile enterprise CDN cdn.chinamobile.com). Browser userscripts rewrite it to mirrorcos,
+#   whereas DNS/proxy blocking breaks official mirrorhw/mirrorhwo1 fallback and causes videos to stall!
+EXCLUDE_UPSTREAM_DOMAINS = frozenset({
+    "yirujs.com",
+})
+
 # Hard safety guardrail: NEVER allow upstream parser drift or mistakes to block
 # official Bilibili APIs/UPOS mirrors or mainstream public cloud CDNs.
 PROTECTED_HOSTS = frozenset({
+    "yirujs.com",
+    "zz12.yirujs.com",
+    "zz13.yirujs.com",
     "bilibili.com",
     "api.bilibili.com",
     "app.bilibili.com",
@@ -114,6 +126,8 @@ def fetch_upstream() -> tuple[list[str], list[str], list[str]]:
             continue
 
         cleaned = item.lstrip(".")
+        if cleaned in EXCLUDE_UPSTREAM_DOMAINS:
+            continue
         if DOMAIN_RE.match(cleaned):
             # Specific UPOS hosts (like upos-sz-mirror14b.bilivideo.com) are exact hosts;
             # vendor domains (szbdyd.com, yirujs.com, mountaintoys.cn, etc.) are suffix rules.
