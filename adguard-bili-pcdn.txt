@@ -1,8 +1,8 @@
 ! Title: Bilibili PCDN & P2P Auto-Sync Filter (Zero-False-Positive)
-! Description: Auto-synced from SukkaW upstream + curated Bilibili P2P/PCDN rules (15 suffix + 7 exact + 5 regex).
+! Description: Auto-synced from SukkaW upstream + curated Bilibili P2P/PCDN rules (15 suffix + 10 exact + 5 regex).
 ! Homepage: https://github.com/JunerLee/bili-pcdn-rules
 ! Upstream: https://github.com/SukkaW/Make-Bilibili-Great-Than-Ever-Before
-! Updated: 2026-12-06
+! Updated: 2026-12-07
 ! Expires: 12 hours
 !
 ! --- Upstream & Curated Root/Suffix Domains ---
@@ -23,7 +23,10 @@
 ||xycdn.com^
 !
 ! --- Exact Bilibili PCDN / HTTPDNS / STUN Hosts ---
+||httpdns-api.aliyuncs.com^
+||httpdns-sc.aliyuncs.com^
 ||httpdns.bilivideo.com^
+||resolvers-cn.httpdns.aliyuncs.com^
 ||stun.chat.bilibili.com^
 ||stun6.chat.bilibili.com^
 ||upos-sz-302kodo.bilivideo.com^

@@ -1,6 +1,6 @@
 # Upstream: https://raw.githubusercontent.com/SukkaW/Make-Bilibili-Great-Than-Ever-Before/master/src/core/player/cdn-classify.ts
-# Updated: 2026-12-06
-# Count: 22 (15 suffix, 7 exact)
+# Updated: 2026-12-07
+# Count: 25 (15 suffix, 10 exact)
 DOMAIN-SUFFIX,ahdohpiechei.com
 DOMAIN-SUFFIX,bvmlt.top
 DOMAIN-SUFFIX,kuiniuca.com
@@ -16,7 +16,10 @@ DOMAIN-SUFFIX,solseed.cn
 DOMAIN-SUFFIX,szbdyd.com
 DOMAIN-SUFFIX,uhabo.com
 DOMAIN-SUFFIX,xycdn.com
+DOMAIN,httpdns-api.aliyuncs.com
+DOMAIN,httpdns-sc.aliyuncs.com
 DOMAIN,httpdns.bilivideo.com
+DOMAIN,resolvers-cn.httpdns.aliyuncs.com
 DOMAIN,stun.chat.bilibili.com
 DOMAIN,stun6.chat.bilibili.com
 DOMAIN,upos-sz-302kodo.bilivideo.com

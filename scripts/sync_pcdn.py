@@ -67,6 +67,10 @@ PROTECTED_IP_DOMAINS = (
     "upos-sz-mirrorbd.bilivideo.com",
     "upos-sz-estgcos.bilivideo.com",
     "upos-sz-estgoss.bilivideo.com",
+    "www.taobao.com",
+    "www.alipay.com",
+    "www.dingtalk.com",
+    "gw.api.taobao.com",
 )
 
 # Upstream domains intentionally excluded from DNS/proxy blocking:
@@ -268,6 +272,32 @@ def sync_control_plane_ips(
         obj = ipaddress.ip_address(ip_s)
         if isinstance(obj, ipaddress.IPv6Address) and obj.is_global and obj.compressed not in protected_ips:
             v6_set.add(obj)
+
+    # Also poll Bilibili's Alibaba Cloud HTTPDNS server-schedule (/191607/ss) for dynamic resolver IPs.
+    ali_ss_ips: set[str] = set()
+    for ss_url in (
+        "http://203.107.1.1/191607/ss",
+        "http://203.107.1.1/191607/ss?platform=ios",
+    ):
+        try:
+            req = urllib.request.Request(ss_url, headers={"User-Agent": "bili-pcdn-rules-sync/1.0"})
+            with urllib.request.urlopen(req, timeout=5) as resp:
+                ss_data = json.loads(resp.read().decode("utf-8"))
+            for raw_ip in (ss_data.get("service_ip") or []) + (ss_data.get("service_ipv6") or []):
+                try:
+                    obj = ipaddress.ip_address(raw_ip.strip())
+                except ValueError:
+                    continue
+                if obj.is_global and obj.compressed not in protected_ips:
+                    ali_ss_ips.add(obj.compressed)
+                    if isinstance(obj, ipaddress.IPv4Address):
+                        v4_set.add(obj)
+                    else:
+                        v6_set.add(obj)
+        except Exception:
+            pass
+    if ali_ss_ips:
+        domain_map["aliyun-httpdns-191607-ss"] = sorted(ali_ss_ips)
 
     v4_sorted = [str(ip) for ip in sorted(v4_set)]
     v6_sorted = [str(ip) for ip in sorted(v6_set)]

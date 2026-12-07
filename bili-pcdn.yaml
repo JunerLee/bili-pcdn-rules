@@ -1,6 +1,6 @@
 # Upstream: https://raw.githubusercontent.com/SukkaW/Make-Bilibili-Great-Than-Ever-Before/master/src/core/player/cdn-classify.ts
-# Updated: 2026-12-06
-# Count: 22 (15 suffix, 7 exact)
+# Updated: 2026-12-07
+# Count: 25 (15 suffix, 10 exact)
 payload:
   - '+.ahdohpiechei.com'
   - '+.bvmlt.top'
@@ -17,7 +17,10 @@ payload:
   - '+.szbdyd.com'
   - '+.uhabo.com'
   - '+.xycdn.com'
+  - 'httpdns-api.aliyuncs.com'
+  - 'httpdns-sc.aliyuncs.com'
   - 'httpdns.bilivideo.com'
+  - 'resolvers-cn.httpdns.aliyuncs.com'
   - 'stun.chat.bilibili.com'
   - 'stun6.chat.bilibili.com'
   - 'upos-sz-302kodo.bilivideo.com'
