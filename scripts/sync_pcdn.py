@@ -370,22 +370,25 @@ def write_outputs(
     updated_on = old_checked or datetime.datetime.now(datetime.timezone.utc).date().isoformat()
 
     # 1. AdGuard Home DNS filter subscription
+    # Use $dnsrewrite=NXDOMAIN instead of default 0.0.0.0/:: so iOS/ijkplayer/QUIC
+    # fails immediately at getaddrinfo() (EAI_NONAME in 0.2ms) instead of attempting
+    # loopback TCP/QUIC connects to :: / 0.0.0.0 and stalling 3-8s before UPOS fallback.
     adg_lines = [
-        "! Title: Bilibili PCDN & P2P Auto-Sync Filter (Zero-False-Positive)",
-        f"! Description: Auto-synced from SukkaW upstream + curated Bilibili P2P/PCDN rules ({len(all_suffix)} suffix + {len(all_exact)} exact + {len(adg_extra)} regex).",
+        "! Title: Bilibili PCDN & P2P Auto-Sync Filter (Zero-False-Positive, Fast NXDOMAIN)",
+        f"! Description: Auto-synced from SukkaW upstream + curated Bilibili P2P/PCDN rules ({len(all_suffix)} suffix + {len(all_exact)} exact + {len(adg_extra)} regex) using fast NXDOMAIN rewrites.",
         f"! Homepage: https://github.com/JunerLee/bili-pcdn-rules",
         f"! Upstream: {UPSTREAM_REPO}",
         f"! Updated: {updated_on}",
         "! Expires: 12 hours",
         "!",
         "! --- Upstream & Curated Root/Suffix Domains ---",
-        *[f"||{d}^" for d in all_suffix],
+        *[f"||{d}^$dnsrewrite=NXDOMAIN" for d in all_suffix],
         "!",
         "! --- Exact Bilibili PCDN / HTTPDNS / STUN Hosts ---",
-        *[f"||{d}^" for d in all_exact],
+        *[f"||{d}^$dnsrewrite=NXDOMAIN" for d in all_exact],
         "!",
         "! --- Pattern / Regex Guards ---",
-        *adg_extra,
+        *[r if "$dnsrewrite=" in r else f"{r}$dnsrewrite=NXDOMAIN" for r in adg_extra],
     ]
     (root / "adguard-bili-pcdn.txt").write_text("\n".join(adg_lines) + "\n", encoding="utf-8")
 
