@@ -2,7 +2,7 @@
 ! Description: Auto-synced from SukkaW upstream + curated Bilibili P2P/PCDN rules (15 suffix + 10 exact + 5 regex) using fast NXDOMAIN rewrites.
 ! Homepage: https://github.com/JunerLee/bili-pcdn-rules
 ! Upstream: https://github.com/SukkaW/Make-Bilibili-Great-Than-Ever-Before
-! Updated: 2026-12-09
+! Updated: 2026-12-10
 ! Expires: 12 hours
 !
 ! --- Upstream & Curated Root/Suffix Domains ---
