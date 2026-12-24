@@ -14,15 +14,26 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install Mihomo for MRS compilation
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          TAG=$(curl -fsSL https://api.github.com/repos/MetaCubeX/mihomo/releases/latest | python3 -c "import sys,json; print(json.load(sys.stdin)['tag_name'])")
+          REDIRECT_URL=$(curl -fsS --retry 3 --retry-all-errors -o /dev/null -w '%{redirect_url}' https://github.com/MetaCubeX/mihomo/releases/latest || true)
+          TAG="${REDIRECT_URL##*/}"
+          if [[ ! "$TAG" =~ ^v[0-9] ]]; then
+            echo "Redirect lookup did not yield a release tag ('${REDIRECT_URL}'); falling back to authenticated GitHub API."
+            TAG=$(curl -fsSL --retry 3 --retry-all-errors \
+              -H "Authorization: Bearer ${GH_TOKEN}" \
+              -H "Accept: application/vnd.github+json" \
+              https://api.github.com/repos/MetaCubeX/mihomo/releases/latest \
+              | python3 -c "import sys,json; print(json.load(sys.stdin)['tag_name'])")
+          fi
           URL="https://github.com/MetaCubeX/mihomo/releases/download/${TAG}/mihomo-linux-amd64-${TAG}.gz"
           echo "Downloading ${URL}"
-          curl -fsSL "$URL" -o /tmp/mihomo.gz
+          curl -fsSL --retry 3 --retry-all-errors "$URL" -o /tmp/mihomo.gz
           gunzip -f /tmp/mihomo.gz
           chmod +x /tmp/mihomo
           /tmp/mihomo -v
